@@ -1,26 +1,30 @@
-from models.paciente import Paciente
-from models.medico import Medico
-from models.insumos import Insumos
-from models.recetas import Recetas
-from models.consultas import Consultas
-from models.agenda import Agenda
+from models.usuarios import Usuario
+from db_connection import get_connection
 
-def main():
-    print("Sistema Médico – Orion Plus")
+# Registrar un usuario (ejemplo fijo)
+usuario = Usuario(
+    id=1,
+    nombre_usuario="jordan01",
+    clave="1234",
+    nombre="Jordan",
+    apellido="Ase",
+    fecha_nacimiento="01/01/2000",
+    telefono="123456789",
+    email="jordan@example.com",
+    tipo="ADMIN"
+)
 
-    p = Paciente(
-        1, "user1", "1234", "Juan", "Perez", "1999-01-01",
-        "12345678", "juan@mail.com", "paciente", "Santiago", "2024-01-01"
-    )
-    p.guardar()
+usuario.guardar()
+print("Usuario guardado correctamente.")
 
-    m = Medico(
-        2, "doc1", "abcd", "Ana", "Lopez", "1980-05-05",
-        "987654321", "ana@mail.com", "medico", "Cardiología", "8-16", "2020-01-01"
-    )
-    m.guardar()
+# Mostrar usuarios guardados
+conn = get_connection()
+cursor = conn.cursor()
+cursor.execute("SELECT id, nombre_usuario, tipo FROM USUARIO")
 
-    print("Datos guardados correctamente")
+print("\nUsuarios en la base de datos:")
+for fila in cursor:
+    print(fila)
 
-if __name__ == "__main__":
-    main()
+cursor.close()
+conn.close()

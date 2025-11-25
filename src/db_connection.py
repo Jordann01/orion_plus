@@ -10,5 +10,5 @@ def get_connection():
         print("Conexión exitosa a Oracle XE")
         return conn
     except Exception as e:
-        print("Error en conexión:", e)
+        print("Error de conexión:", e)
         return None
